@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Http\Requests\Book;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class ListBookRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        return [
+            'page' => 'integer|min:1',
+            'perPage' => 'integer|min:1|max:100',
+            'search' => 'nullable|string|max:255',
+            'sortingState' => 'array|nullable',
+            'sortingState.*.id' => 'string|max:255|required',
+            'sortingState.*.desc' => 'bool|max:255|required',
+        ];
+    }
+}
